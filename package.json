@@ -1,0 +1,13 @@
+{
+  "name": "school-management-backend-tooling",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:status": "supabase status",
+    "supabase:reset": "supabase db reset",
+    "supabase:lint": "supabase db lint"
+  },
+  "devDependencies": { "supabase": "^2.50.5" }
+}

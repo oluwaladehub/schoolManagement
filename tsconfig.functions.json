@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "ESNext", "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM"], "strict": true, "noEmit": true, "skipLibCheck": true,
+    "paths": {
+      "npm:@supabase/supabase-js@2.112.4": ["./admin/node_modules/@supabase/supabase-js/dist/index.d.mts"],
+      "npm:@supabase/supabase-js@2.112.4/cors": ["./admin/node_modules/@supabase/supabase-js/dist/cors.d.mts"]
+    }
+  },
+  "include": ["supabase/functions/**/*.ts"]
+}
