@@ -1,0 +1,2 @@
+-- Intentionally empty for Phase 1.
+-- School records will be added only after the redesigned domain model is approved.
