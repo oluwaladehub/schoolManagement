@@ -57,7 +57,7 @@ export type RpcContract = {
  old_debt_report: { args: { p_period: string }; result: OldDebtReport }
  save_student: { args: { p_id: string | null; p_record: StudentChanges }; result: string }
  save_student_auto: { args: { p_record: Omit<StudentChanges, 'admission_number'> }; result: string }
- save_student_auto_with_opening_debt: { args: { p_record: Omit<StudentChanges, 'admission_number'>; p_opening_debt: string }; result: string }
+ save_student_auto_with_opening_debt: { args: { p_record: Omit<StudentChanges, 'admission_number'>; p_opening_debt: string; p_tuition_paid?: boolean; p_request?: string }; result: string }
  delete_student: { args: { p_student: string }; result: null }
  delete_staff: { args: { p_staff: string }; result: null }
  save_guardian: { args: { p_id: string | null; p_name: string; p_phones: string[]; p_email: string | null }; result: string }
