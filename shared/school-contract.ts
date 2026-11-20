@@ -8,6 +8,7 @@ export type TermLeader = { id: string; name: string; admission_number: string; c
 export type TermLeaders = { current: Period; previous: Period | null; qualified: number; leaders: TermLeader[] }
 export type StudentRecord = { id: string; admissionNumber: string; name: string; gender: string; age: number; classId: string; className: string; community: string; status: 'active' | 'left' | 'graduated'; left: boolean; comment: string; guardian: string | null; guardianPhones: string[]; tuitionDue: number; registrationCurrentDue: number; reportCardCurrentDue: number; generalPaymentDue: number; schoolFeeTotal: number; schoolFeePaid: number; schoolFeeDue: number; registrationTotal: number; registrationPaid: number; feePaid: number; registrationDue: number; registrationRequired: boolean; reportCardRequired: boolean; reportCardDue: number; repeating: boolean; jean: boolean; oldDebt: number; parentDue: number }
 export type Page<T> = { records: T[]; total: number; summaries?: { session: string; term: number; subjects: number; average: number }[] }
+export type StudentTuitionSetting = { standard: number; override: number | null; charged: number; paid: number; version: number }
 export type PaymentReceipt = { id: string; amount: number; created_at: string; category: string | null; status: 'completed' | 'reversed'; can_edit: boolean }
 export type Payment = { id: string; receiptId: string; amount: number; category: string; payerType: 'parent'; sponsorId: null; date: string; session: string; term: string; sourcePeriod: string; status: 'completed' | 'reversed'; memo: string }
 export type Result = { id: string; caScore: number; examScore: number; total: number; published: boolean; subject: string; session: string; term: string; className: string }
@@ -47,6 +48,8 @@ export type RpcContract = {
  student_fee_preview: { args: { p_class: string; p_community: string; p_repeating: boolean; p_jean: boolean }; result: StudentFeePreview }
  student_register: { args: { p_period: string; p_offset?: number; p_limit?: number; p_search?: string; p_class?: string; p_gender?: string; p_balance?: string }; result: Page<StudentRecord> }
  secretary_student_register: { args: { p_period: string; p_offset?: number; p_limit?: number; p_search?: string; p_class?: string; p_gender?: string; p_balance?: string }; result: Page<StudentRecord> }
+ student_tuition_setting: { args: { p_student: string; p_period: string }; result: StudentTuitionSetting }
+ set_student_tuition_override: { args: { p_student: string; p_period: string; p_expected: number; p_amount: string | null }; result: null }
  student_payment_receipts: { args: { p_student: string; p_period: string }; result: PaymentReceipt[] }
  correct_student_payment: { args: { p_request: string; p_receipt: string; p_expected: string; p_amount: string }; result: { replacement_receipt_id: string | null } }
  student_history: { args: { p_student: string; p_kind: 'payments' | 'results' | 'charges' | 'enrollments'; p_offset?: number; p_limit?: number }; result: Page<Payment | Result | Charge | Enrollment> }
