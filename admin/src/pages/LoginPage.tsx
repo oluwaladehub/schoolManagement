@@ -1,4 +1,5 @@
-﻿import { useRef, useState } from 'react'
+import { Spinner } from '@/components/ui/spinner'
+import { useRef, useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -60,8 +61,8 @@ export function LoginPage({ configurationError = '', successMessage = '', unavai
           {recovery && <><p id="password-hint" className="auth-hint">Use at least 12 characters.</p><label htmlFor="confirm-password">Confirm new password</label><Input id="confirm-password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required value={confirmation} onChange={e => { setConfirmation(e.target.value); setNotice(null) }} /></>}
           {(notice || configurationError) && <p className={notice?.success ? 'form-success' : 'form-error'} role={notice?.success ? 'status' : 'alert'}>{notice?.text || configurationError}</p>}
           {!notice && !configurationError && successMessage && <p className="form-success" role="status">{successMessage}</p>}
-          <Button type="submit" className="sign-in-button">{busy === 'signin' ? recovery ? 'Saving password…' : 'Signing in…' : recovery ? 'Save password' : 'Sign in'}</Button>
-          {!recovery && <Button type="button" variant="ghost" onClick={() => void recover()}>{busy === 'recover' ? 'Sending recovery link…' : 'Forgot password?'}</Button>}
+          <Button type="submit" className="sign-in-button">{busy === 'signin' ? recovery ? <><Spinner aria-hidden="true" /> Saving password…</> : <><Spinner aria-hidden="true" /> Signing in…</> : recovery ? 'Save password' : 'Sign in'}</Button>
+          {!recovery && <Button type="button" variant="ghost" onClick={() => void recover()}>{busy === 'recover' ? <><Spinner aria-hidden="true" /> Sending recovery link…</> : 'Forgot password?'}</Button>}
           {recovery && <Button type="button" variant="ghost" onClick={onCancelRecovery}>Back to sign in</Button>}
         </fieldset>
       </form>

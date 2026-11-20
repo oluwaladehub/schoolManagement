@@ -1,3 +1,5 @@
+import { LoadingState } from './components/ui/loading-state'
+import { Spinner } from './components/ui/spinner'
 import { useCallback, useEffect, useState } from 'react'
 import { LoginPage } from './pages/LoginPage'
 import { DashboardPage } from './pages/DashboardPage'
@@ -45,7 +47,7 @@ function App() {
   }, [])
   if (!isSupabaseConfigured) return <LoginPage error="Configure secetary/.env.local with the same Supabase URL and publishable key as admin." />
   if (recovery) return <LoginPage recovery recovered={() => { setRecovery(false); window.history.replaceState(null, '', '/login'); signOut() }} />
-  if (status === 'loading') return <main className="setup-state"><span className="brand-spinner">W</span><p>Checking secretary access…</p></main>
+  if (status === 'loading') return <LoadingState variant="screen" label="Checking secretary access" />
   if (status !== 'secretary' || !profile) return <LoginPage error={error} />
   return <SecretaryWorkspace profile={profile} signOut={signOut} />
 }
@@ -57,7 +59,7 @@ function SecretaryWorkspace({ profile, signOut }: { profile: SecretaryProfile; s
   useEffect(() => { let alive = true; void schoolRpc('school_context', {}).then(next => { if (alive) { setContext(next); setError('') } }).catch(error => { if (alive) setError(`Could not refresh the school workspace: ${message(error)}`) }); return () => { alive = false } }, [revision])
   useEffect(() => { const pop = () => setPage(pageFromPath()); window.addEventListener('popstate', pop); return () => window.removeEventListener('popstate', pop) }, [])
   const navigate = (next: SecretaryPage) => { const path = `/${next}`; if (window.location.pathname !== path) window.history.pushState(null, '', path); setPage(next); window.scrollTo({ top: 0, behavior: 'smooth' }) }
-  if (!context) return <main className="setup-state"><span className="brand-spinner">W</span><p>{error || 'Loading school records…'}</p><button className="primary-button" onClick={refresh}>Retry</button></main>
+  if (!context) return <main className="ui-loading-screen">{error ? <div className="ui-loading-error"><p role="alert">{error}</p><button className="primary-button" onClick={refresh}>Retry</button></div> : <Spinner aria-label="Loading school records" />}</main>
   const props = { context, profile, revision, refresh, navigate }
   const pages: Record<SecretaryPage, React.ReactNode> = { dashboard: <DashboardPage {...props} />, students: <StudentsPage {...props} />, staff: <StaffPage {...props} />, fees: <FeesPage {...props} />, 'old-debt': <OldDebtPage {...props} />, subjects: <SubjectsPage {...props} />, guardians: <GuardiansPage {...props} />, results: <ResultsPage {...props} /> }
   return <SecretaryLayout context={context} profile={profile} page={page} connection={connection} error={error} navigate={navigate} signOut={signOut}>{pages[page]}</SecretaryLayout>

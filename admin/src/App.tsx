@@ -1,3 +1,4 @@
+import { LoadingState } from './components/ui/loading-state'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { LoginPage } from '@/pages/LoginPage'
@@ -94,9 +95,9 @@ function App() {
   if (!supabase) return <LoginPage unavailable configurationError="Administrator sign-in is currently unavailable. Contact your school administrator." />
   if (recovery) return <LoginPage key="recovery" recovery onCancelRecovery={() => { void signOut().then(ok => { if (ok) { setRecovery(false); window.history.replaceState(null, '', '/login') } }) }} onRecovered={async () => { const ok = await signOut(); if (!ok) throw new Error('Sign-out failed'); setRecovery(false); window.history.replaceState(null, '', '/login'); setError(''); setSuccess('Your password has been updated. Sign in with your new password.') }} />
   if (status === 'error') return <main className="setup-state"><section className="session-error" role="alert"><h1>Unable to verify your session</h1><p>{error}</p><div className="action-row"><Button onClick={() => { setStatus('loading'); setAttempt(v => v + 1) }}>Try again</Button><Button variant="outline" onClick={() => void signOut()}>Sign out</Button></div></section></main>
-  if (status === 'loading') return <main className="setup-state">Checking administrator access…</main>
+  if (status === 'loading') return <LoadingState variant="screen" label="Opening workspace" />
   if (status !== 'admin') return <LoginPage configurationError={error} successMessage={success} />
-  return <SchoolProvider onAccessLost={accessLost}><Suspense fallback={<main className="setup-state">Loading workspace…</main>}><Routes>
+  return <SchoolProvider onAccessLost={accessLost}><Suspense fallback={<LoadingState variant="screen" label="Opening workspace" />}><Routes>
     <Route path="/dashboard" element={<DashboardPage onSignOut={signOut} />} />
     <Route path="/students" element={<StudentsPage onSignOut={signOut} />} />
     <Route path="/teachers" element={<TeachersPage onSignOut={signOut} />} />

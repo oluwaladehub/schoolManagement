@@ -1,3 +1,4 @@
+import { LoadingState } from '../components/ui/loading-state'
 import { useEffect, useState } from 'react'
 import { Icon } from '../components/Icons'
 import { money, message, periodLabel, schoolRpc } from '../lib/school-api'
@@ -16,8 +17,9 @@ export function DashboardPage({ context, profile, revision, navigate }: Workspac
   }, [context.state.active_period_id, revision])
   const data = summary ?? emptySummary
   const collectionRate = data.parent_charges ? Math.min(100, Math.round((data.parent_collections / data.parent_charges) * 100)) : 0
+  if (!summary && !error) return <LoadingState variant="cards" label="Loading dashboard" />
   return <div className="dashboard-page">
-    <section className="dashboard-hero"><div><span className="page-eyebrow">Secretary dashboard</span><h1>Good day, {profile.display_name.split(' ')[0]}</h1><p>{period ? `${periodLabel(period)} office overview` : 'Loading current academic period'}</p></div><button className="primary-button" onClick={() => navigate('students')}><Icon name="plus" /> Add student</button></section>
+    <section className="dashboard-hero"><div><span className="page-eyebrow">Secretary dashboard</span><h1>Good day, {profile.display_name.split(' ')[0]}</h1><p>{period ? `${periodLabel(period)} office overview` : 'Current academic period'}</p></div><button className="primary-button" onClick={() => navigate('students')}><Icon name="plus" /> Add student</button></section>
     {error && <p className="inline-error" role="alert">Could not refresh dashboard: {error}</p>}
     <section className="stat-grid" aria-label="School statistics">
       <Stat icon="students" tone="blue" label="Active students" value={summary ? String(data.active_students) : '—'} action={() => navigate('students')} />

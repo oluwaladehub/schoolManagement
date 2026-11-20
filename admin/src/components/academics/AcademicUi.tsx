@@ -1,3 +1,4 @@
+import { LoadingState } from '@/components/ui/loading-state'
 import { useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
@@ -14,7 +15,7 @@ export function ClassFilter({ value, change, required = false }: { value: string
 }
 
 export function LoadState({ error, loading, empty }: { error: string; loading: boolean; empty?: boolean }) {
-  return error ? <p role="alert" className="students-error">Could not refresh records: {error}. Displayed records may be stale.</p> : loading ? <p role="status" className="academic-empty">Loading records…</p> : empty ? <p className="academic-empty">No records match this view.</p> : null
+  return error ? <p role="alert" className="students-error">Could not refresh records: {error}. Displayed records may be stale.</p> : loading ? <LoadingState variant="table" label="Loading records" /> : empty ? <p className="academic-empty">No records match this view.</p> : null
 }
 
 export function AcademicDrawer({ title, description, close, children, busy = false }: { title: string; description: string; close: () => void; children: ReactNode; busy?: boolean }) {

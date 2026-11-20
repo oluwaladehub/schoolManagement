@@ -1,3 +1,4 @@
+import { Spinner } from '../components/ui/spinner'
 import { useState } from 'react'
 import { Icon } from '../components/Icons'
 import { client, message } from '../lib/school-api'
@@ -22,7 +23,7 @@ export function LoginPage({ error = '', recovery = false, recovered }: { error?:
     <section className="auth-form-side"><div className="auth-card"><span className="auth-icon"><Icon name="user" size={24}/></span><span className="page-eyebrow">Secretary portal</span><h2>{recovery ? 'Choose a new password' : 'Welcome back'}</h2><p>{recovery ? 'Use at least 12 characters for your new password.' : 'Sign in with the account assigned by the administrator.'}</p><form onSubmit={submit}>
       {!recovery && <label>Email address<input type="email" required autoComplete="username" placeholder="secretary@school.org" value={email} onChange={event => setEmail(event.target.value)} /></label>}
       <label>{recovery ? 'New password' : 'Password'}<span className="password-field"><input type={visible ? 'text' : 'password'} required minLength={recovery ? 12 : undefined} autoComplete={recovery ? 'new-password' : 'current-password'} value={password} onChange={event => setPassword(event.target.value)} /><button type="button" onClick={() => setVisible(value => !value)}>{visible ? 'Hide' : 'Show'}</button></span></label>
-      {(notice || error) && <p className="auth-error" role="status">{notice || error}</p>}<button className="primary-button sign-in" disabled={busy}>{busy ? 'Please wait…' : recovery ? 'Save new password' : 'Sign in securely'}</button>
+      {(notice || error) && <p className="auth-error" role="status">{notice || error}</p>}<button className="primary-button sign-in" disabled={busy}>{busy ? <><Spinner aria-hidden="true" /> Please wait…</> : recovery ? 'Save new password' : 'Sign in securely'}</button>
       {!recovery && <button className="forgot-button" type="button" disabled={busy} onClick={() => void forgot()}>Forgot password?</button>}
     </form><small className="account-note">Accounts are created and managed by the school administrator.</small></div></section>
   </main>

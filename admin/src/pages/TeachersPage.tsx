@@ -1,3 +1,4 @@
+import { Spinner } from '@/components/ui/spinner'
 import { useState } from 'react'
 import { Portrait, PhotoControl } from '@/components/academics/PhotoControl'
 import { usePhotos } from '@/lib/use-photos'
@@ -50,10 +51,10 @@ function StaffEditor({ record, close }: { record: TeacherRecord | null; close: (
       <label>Full name<input value={name} required onChange={e => setName(e.target.value)} /></label><label>Title / position<input value={title} required onChange={e => setTitle(e.target.value)} /></label><label>Phone numbers (separate with commas)<input type="tel" value={phones} onChange={e => setPhones(e.target.value)} /></label><label>Email<input type="email" value={email} onChange={e => setEmail(e.target.value)} /></label><label>Date of birth (optional)<input type="date" value={birth} max={new Date().toLocaleDateString('en-CA')} onChange={e => setBirth(e.target.value)} /></label>
       <label className="check-label"><input type="checkbox" checked={teaching} onChange={e => setTeaching(e.target.checked)} /> Teaching staff</label><label className="check-label"><input type="checkbox" checked={active} onChange={e => setActive(e.target.checked)} /> Active staff member</label>
       <p className="academic-muted">Staff age is calculated from date of birth; school session changes do not increase it. Deactivation retains history and blocks teaching access. Login enable/disable is managed in Accounts.</p>
-      <div className="action-row"><Button type="submit">{action.busy ? 'Saving…' : 'Save staff record'}</Button><Button type="button" variant="outline" onClick={close}>Cancel</Button></div>
+      <div className="action-row"><Button type="submit">{action.busy ? <><Spinner aria-hidden="true" /> Saving…</> : 'Save staff record'}</Button><Button type="button" variant="outline" onClick={close}>Cancel</Button></div>
     </fieldset></form><p role="status" className="operation-notice">{action.notice}</p>
     {record ? <PhotoControl kind="staff" id={record.id} name={record.name} /> : <p className="academic-muted">After saving, you can add an optional staff picture.</p>}
     {record && <Link to={`/manage/accounts?teacher=${record.id}`}>Open account management</Link>}
-    {record && <section className="student-detail-section danger-zone"><h2>Delete staff member</h2><p>Removes this staff profile, subject assignments and login. Student results remain unchanged.</p><Button type="button" variant="destructive" disabled={action.busy} onClick={() => { if (!window.confirm(`Permanently delete ${record.name}? This cannot be undone.`)) return; void action.run(async () => { await rpc('delete_staff', { p_staff: record.id }); close(); return `${record.name} was deleted.` }) }}>{action.busy ? 'Deleting…' : 'Delete staff permanently'}</Button></section>}
+    {record && <section className="student-detail-section danger-zone"><h2>Delete staff member</h2><p>Removes this staff profile, subject assignments and login. Student results remain unchanged.</p><Button type="button" variant="destructive" disabled={action.busy} onClick={() => { if (!window.confirm(`Permanently delete ${record.name}? This cannot be undone.`)) return; void action.run(async () => { await rpc('delete_staff', { p_staff: record.id }); close(); return `${record.name} was deleted.` }) }}>{action.busy ? <><Spinner aria-hidden="true" /> Deleting…</> : 'Delete staff permanently'}</Button></section>}
   </AcademicDrawer>
 }

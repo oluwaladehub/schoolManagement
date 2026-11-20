@@ -1,3 +1,4 @@
+import { Spinner } from '@/components/ui/spinner'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
@@ -55,7 +56,7 @@ export function AccountManager() {
         </>}
         <label>Assigned password (at least 12 characters)<input required type={showPassword ? 'text' : 'password'} minLength={12} autoComplete="new-password" value={password} onChange={e => setPassword(e.target.value)} /></label>
         <div className="action-row"><Button type="button" variant="outline" onClick={() => { setPassword(generatePassword()); setShowPassword(true); setSecret(null) }}>Generate password</Button><Button type="button" variant="ghost" aria-pressed={showPassword} onClick={() => setShowPassword(v => !v)}>{showPassword ? 'Hide password' : 'Show password'}</Button></div>
-        <label className="check-label"><input type="checkbox" required /> {reset ? 'I intend to replace this account’s password.' : 'Create this login without resetting any existing account.'}</label><div className="action-row"><Button type="submit">{action.busy ? 'Saving…' : reset ? 'Reset password' : 'Create login'}</Button>{reset && <Button type="button" variant="outline" onClick={() => { setReset(null); setPassword(''); setSecret(null) }}>Cancel reset</Button>}</div>
+        <label className="check-label"><input type="checkbox" required /> {reset ? 'I intend to replace this account’s password.' : 'Create this login without resetting any existing account.'}</label><div className="action-row"><Button type="submit">{action.busy ? <><Spinner aria-hidden="true" /> Saving…</> : reset ? 'Reset password' : 'Create login'}</Button>{reset && <Button type="button" variant="outline" onClick={() => { setReset(null); setPassword(''); setSecret(null) }}>Cancel reset</Button>}</div>
       </fieldset></form><p role="status">{action.notice}</p>
       {secret && <div className="review-notice"><strong>One-time password display</strong><p>Login: {secret.identifier}</p><p>Password: <code>{secret.password}</code></p><Button onClick={() => setSecret(null)}>Dismiss password</Button></div>}
     </section>
