@@ -44,15 +44,19 @@ button:disabled { cursor: default; }
 .login-message h1 em { color:#d5b75f; font-weight:500; }
 .login-message p { max-width:500px; color:#c8d9d0; font-size:17px; line-height:1.7; }
 .login-quote { position:relative; z-index:1; max-width:520px; padding-top:24px; border-top:1px solid #ffffff20; color:#a9c1b6; font-family:Georgia,serif; font-size:14px; font-style:italic; }
-.login-form-wrap { display:grid; place-content:center; padding:36px; }
-.auth-card { width:min(100%,460px); border-color:#dfe4dd; border-radius:24px; box-shadow:0 28px 80px #264b3b14; }
+.login-form-wrap { display:grid; align-content:center; justify-items:center; min-width:0; padding:36px; }
+.auth-card { width:min(100%,560px); border-color:#dfe4dd; border-radius:24px; box-shadow:0 28px 80px #264b3b14; }
 .auth-card [data-slot="card-header"] { padding:34px 34px 12px; }
 .auth-card [data-slot="card-content"] { padding:18px 34px 34px; }
-.auth-icon { display:grid; place-items:center; width:44px; height:44px; margin-bottom:18px; border-radius:14px; background:#e9f2ed; color:#155b43; }
-.auth-icon svg { width:21px; }
 .auth-card [data-slot="card-title"] { font-family:Georgia,serif; font-size:32px; letter-spacing:-.025em; }
 .auth-card [data-slot="card-description"] { margin-top:7px; }
 .auth-form { display:grid; gap:10px; }
+.auth-fields { display:grid; gap:10px; margin:0; padding:0; border:0; min-width:0; }
+.auth-hint { margin:0; font-size:12px; color:var(--muted-foreground); }
+.form-success { margin:2px 0 0; padding:12px; border:1px solid #b6d7c6; border-radius:10px; color:#155b43; background:#edf6f0; font-size:13px; line-height:1.5; }
+.session-error { max-width:460px; padding:28px; background:white; border:1px solid var(--border); border-radius:18px; }
+.session-error h1 { font-size:22px; margin:0 0 12px; }
+.session-error p { color:var(--muted-foreground); line-height:1.6; }
 .auth-form label,.password-label { font-size:13px; font-weight:700; color:#344a41; }
 .auth-form input { height:46px; border-radius:11px; background:#fbfcfb; }
 .password-label { display:flex; align-items:center; justify-content:space-between; margin-top:6px; }
