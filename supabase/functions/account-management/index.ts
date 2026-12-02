@@ -5,6 +5,10 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2.112.4/cors'
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get('origin') ?? ''
   const allowed = (Deno.env.get('ALLOWED_ORIGINS') ?? '').split(',').map(s => s.trim())
+  // Keep the new local admin port compatible with existing origin settings.
+  for (const host of ['localhost', '127.0.0.1']) {
+    if (allowed.includes(`http://${host}:5174`)) allowed.push(`http://${host}:5178`)
+  }
   const cors = { ...corsHeaders, 'Access-Control-Allow-Origin': allowed.includes(origin) ? origin : '', 'Vary': 'Origin' }
   const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: cors })
   if (origin && !allowed.includes(origin)) return reply({ error: 'Origin is not allowed' }, 403)

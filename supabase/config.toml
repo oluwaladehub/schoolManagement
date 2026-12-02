@@ -27,10 +27,10 @@ file_size_limit = "50MiB"
 
 [auth]
 enabled = true
-site_url = "http://127.0.0.1:5174"
+site_url = "http://127.0.0.1:5178"
 additional_redirect_urls = [
   "http://127.0.0.1:5173/**",
-  "http://127.0.0.1:5174/**",
+  "http://127.0.0.1:5178/**",
   "http://127.0.0.1:5175/**",
   "http://127.0.0.1:5176/**",
   "http://127.0.0.1:5177/**"

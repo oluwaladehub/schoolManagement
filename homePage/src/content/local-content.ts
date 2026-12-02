@@ -50,7 +50,7 @@ export const localContent: SiteContent = {
 }
 
 export const portalUrls = {
-  admin: import.meta.env.VITE_ADMIN_APP_URL || 'http://localhost:5174',
+  admin: import.meta.env.VITE_ADMIN_APP_URL || 'http://localhost:5178',
   secretary: import.meta.env.VITE_SECRETARY_APP_URL || 'http://localhost:5175',
   teacher: import.meta.env.VITE_TEACHER_APP_URL || 'http://localhost:5176',
   student: import.meta.env.VITE_STUDENT_APP_URL || 'http://localhost:5177',

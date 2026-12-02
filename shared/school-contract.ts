@@ -6,7 +6,7 @@ export type SchoolSettings = { school_name: string; motto: string; address: stri
 export type SchoolContext = { state: { active_period_id: string; revision: number }; settings: SchoolSettings | null; periods: Period[]; classes: (Catalog & { sort_order: number; next_class_id: string | null; sponsorship_eligible: boolean })[]; communities: Catalog[]; sponsors: Catalog[] }
 export type TermLeader = { id: string; name: string; admission_number: string; class_name: string; subjects: number; average: number; rank: number; tied: boolean }
 export type TermLeaders = { current: Period; previous: Period | null; qualified: number; leaders: TermLeader[] }
-export type StudentRecord = { id: string; admissionNumber: string; name: string; gender: string; age: number; classId: string; className: string; community: string; status: 'active' | 'left' | 'graduated'; left: boolean; comment: string; guardian: string | null; guardianPhones: string[]; tuitionDue: number; registrationCurrentDue: number; reportCardCurrentDue: number; generalPaymentDue: number; schoolFeeTotal: number; schoolFeePaid: number; schoolFeeDue: number; registrationTotal: number; registrationPaid: number; feePaid: number; registrationDue: number; registrationRequired: boolean; reportCardRequired: boolean; reportCardDue: number; repeating: boolean; jean: boolean; oldDebt: number; parentDue: number }
+export type StudentRecord = { id: string; admissionNumber: string; name: string; gender: string; age: number; classId: string; className: string; community: string; status: 'active' | 'left' | 'graduated'; left: boolean; comment: string; guardian: string | null; guardianPhones: string[]; tuitionDue: number; registrationCurrentDue: number; reportCardCurrentDue: number; generalPaymentDue: number; schoolFeeTotal: number; schoolFeePaid: number; schoolFeeDue: number; registrationTotal: number; openingDebtAmount: number; openingDebtPaid: number; registrationPaid: number; feePaid: number; registrationDue: number; registrationRequired: boolean; reportCardRequired: boolean; reportCardDue: number; repeating: boolean; jean: boolean; oldDebt: number; parentDue: number }
 export type Page<T> = { records: T[]; total: number; summaries?: { session: string; term: number; subjects: number; average: number }[] }
 export type StudentTuitionSetting = { standard: number; override: number | null; charged: number; paid: number; version: number }
 export type PaymentReceipt = { id: string; amount: number; created_at: string; category: string | null; status: 'completed' | 'reversed'; can_edit: boolean }
@@ -57,6 +57,7 @@ export type RpcContract = {
  old_debt_report: { args: { p_period: string }; result: OldDebtReport }
  save_student: { args: { p_id: string | null; p_record: StudentChanges }; result: string }
  save_student_auto: { args: { p_record: Omit<StudentChanges, 'admission_number'> }; result: string }
+ save_student_with_opening_debt: { args: { p_id: string; p_record: StudentChanges; p_opening_debt: string; p_expected: string }; result: string }
  save_student_auto_with_opening_debt: { args: { p_record: Omit<StudentChanges, 'admission_number'>; p_opening_debt: string; p_tuition_paid?: boolean; p_request?: string }; result: string }
  delete_student: { args: { p_student: string }; result: null }
  delete_staff: { args: { p_staff: string }; result: null }
