@@ -8,4 +8,4 @@ if ((url && !publishableKey) || (!url && publishableKey)) {
 }
 
 export const isSupabaseConfigured = Boolean(url && publishableKey)
-export const supabase = isSupabaseConfigured ? createClient(url!, publishableKey!) : null
+export const supabase = isSupabaseConfigured ? createClient(url!, publishableKey!, { auth: { storageKey: 'wesley-public-auth' } }) : null

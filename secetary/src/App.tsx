@@ -10,19 +10,22 @@ import { SubjectsPage } from './pages/SubjectsPage'
 import { GuardiansPage } from './pages/GuardiansPage'
 import { ResultsPage } from './pages/ResultsPage'
 import { OldDebtPage } from './pages/OldDebtPage'
+import { GalleryPage } from './pages/GalleryPage'
 import { SecretaryLayout } from './components/SecretaryLayout'
 import { client, message, schoolRpc, watchSchoolRecords, type SchoolContext } from './lib/school-api'
 import { isSupabaseConfigured, supabase } from './lib/supabase'
 import type { SecretaryPage, SecretaryProfile } from './types'
 import './App.css'
 
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
+const stripBase = (pathname: string) => (basePath && pathname.startsWith(basePath) ? pathname.slice(basePath.length) || '/' : pathname)
 const pageFromPath = (): SecretaryPage => {
-  const page = window.location.pathname.split('/')[1] as SecretaryPage
-  return ['students', 'staff', 'fees', 'old-debt', 'subjects', 'guardians', 'results'].includes(page) ? page : 'dashboard'
+  const page = stripBase(window.location.pathname).split('/')[1] as SecretaryPage
+  return ['students', 'staff', 'fees', 'old-debt', 'subjects', 'guardians', 'results', 'gallery'].includes(page) ? page : 'dashboard'
 }
 function App() {
   const [status, setStatus] = useState<'loading' | 'out' | 'secretary'>('loading'), [error, setError] = useState('')
-  const [profile, setProfile] = useState<SecretaryProfile | null>(null), [recovery, setRecovery] = useState(window.location.pathname === '/reset-password')
+  const [profile, setProfile] = useState<SecretaryProfile | null>(null), [recovery, setRecovery] = useState(stripBase(window.location.pathname) === '/reset-password')
   const signOut = useCallback(() => { setStatus('out'); setProfile(null); void supabase?.auth.signOut() }, [])
   useEffect(() => {
     if (!supabase) return
@@ -46,7 +49,7 @@ function App() {
     return () => { alive = false; listener.data.subscription.unsubscribe(); window.removeEventListener('online', online) }
   }, [])
   if (!isSupabaseConfigured) return <LoginPage error="Configure secetary/.env.local with the same Supabase URL and publishable key as admin." />
-  if (recovery) return <LoginPage recovery recovered={() => { setRecovery(false); window.history.replaceState(null, '', '/login'); signOut() }} />
+  if (recovery) return <LoginPage recovery recovered={() => { setRecovery(false); window.history.replaceState(null, '', `${basePath}/login`); signOut() }} />
   if (status === 'loading') return <LoadingState variant="screen" label="Checking secretary access" />
   if (status !== 'secretary' || !profile) return <LoginPage error={error} />
   return <SecretaryWorkspace profile={profile} signOut={signOut} />
@@ -58,10 +61,10 @@ function SecretaryWorkspace({ profile, signOut }: { profile: SecretaryProfile; s
   useEffect(() => watchSchoolRecords(refresh, setConnection), [refresh])
   useEffect(() => { let alive = true; void schoolRpc('school_context', {}).then(next => { if (alive) { setContext(next); setError('') } }).catch(error => { if (alive) setError(`Could not refresh the school workspace: ${message(error)}`) }); return () => { alive = false } }, [revision])
   useEffect(() => { const pop = () => setPage(pageFromPath()); window.addEventListener('popstate', pop); return () => window.removeEventListener('popstate', pop) }, [])
-  const navigate = (next: SecretaryPage) => { const path = `/${next}`; if (window.location.pathname !== path) window.history.pushState(null, '', path); setPage(next); window.scrollTo({ top: 0, behavior: 'smooth' }) }
+  const navigate = (next: SecretaryPage) => { const path = `${basePath}/${next}`; if (window.location.pathname !== path) window.history.pushState(null, '', path); setPage(next); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   if (!context) return <main className="ui-loading-screen">{error ? <div className="ui-loading-error"><p role="alert">{error}</p><button className="primary-button" onClick={refresh}>Retry</button></div> : <Spinner aria-label="Loading school records" />}</main>
   const props = { context, profile, revision, refresh, navigate }
-  const pages: Record<SecretaryPage, React.ReactNode> = { dashboard: <DashboardPage {...props} />, students: <StudentsPage {...props} />, staff: <StaffPage {...props} />, fees: <FeesPage {...props} />, 'old-debt': <OldDebtPage {...props} />, subjects: <SubjectsPage {...props} />, guardians: <GuardiansPage {...props} />, results: <ResultsPage {...props} /> }
+  const pages: Record<SecretaryPage, React.ReactNode> = { dashboard: <DashboardPage {...props} />, students: <StudentsPage {...props} />, staff: <StaffPage {...props} />, fees: <FeesPage {...props} />, 'old-debt': <OldDebtPage {...props} />, subjects: <SubjectsPage {...props} />, guardians: <GuardiansPage {...props} />, results: <ResultsPage {...props} />, gallery: <GalleryPage {...props} /> }
   return <SecretaryLayout context={context} profile={profile} page={page} connection={connection} error={error} navigate={navigate} signOut={signOut}>{pages[page]}</SecretaryLayout>
 }
 export default App

@@ -1,5 +1,6 @@
 /* Shared loading visuals for the four school portals. */
 .ui-spinner { display:inline-block; width:1.25rem; height:1.25rem; flex:none; vertical-align:middle; animation:ui-spin .85s linear infinite; }
+button:has(.ui-spinner) { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; }
 .ui-loading-screen { display:grid; place-items:center; min-height:100dvh; padding:24px; color:var(--primary, var(--navy, #155b43)); }
 .ui-loading-screen .ui-spinner { width:2.25rem; height:2.25rem; }
 .ui-loading-panel { display:grid; place-items:center; min-height:100px; padding:24px; color:var(--primary, var(--navy, #155b43)); }

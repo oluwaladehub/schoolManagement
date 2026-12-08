@@ -10,10 +10,10 @@ test('homepage renders on first visit and reload without React runtime errors', 
   await page.route('**/images.unsplash.com/**', route => route.abort())
 
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('A bright beginning.')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/welcome to wesley nur & pri/i)
   await expect(page.getByRole('link', { name: 'Explore admissions' })).toBeVisible()
 
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('A confident future.')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(/welcome to wesley nur & pri/i)
   expect(runtimeErrors).toEqual([])
 })

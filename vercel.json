@@ -1,0 +1,15 @@
+{
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/admin/(.*)", "destination": "/admin/index.html" },
+    { "source": "/secretary", "destination": "/secretary/index.html" },
+    { "source": "/secretary/(.*)", "destination": "/secretary/index.html" },
+    { "source": "/teacher", "destination": "/teacher/index.html" },
+    { "source": "/teacher/(.*)", "destination": "/teacher/index.html" },
+    { "source": "/student", "destination": "/student/index.html" },
+    { "source": "/student/(.*)", "destination": "/student/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

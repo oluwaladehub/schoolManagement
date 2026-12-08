@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import { SiteLayout } from '@/components/layout/SiteLayout'
+import { Spinner } from '@/components/ui/spinner'
 import { Toaster } from 'sonner'
 
 const HomePage = lazy(() => import('@/pages/HomePage'))
@@ -17,7 +18,7 @@ const NotFoundPage = lazy(() => import('@/pages/PublicPages').then((m) => ({ def
 function App() {
   return (
     <SiteLayout>
-      <Suspense fallback={<div className="page-loader">Preparing the page…</div>}>
+      <Suspense fallback={<div className="page-loader" role="status" aria-live="polite"><Spinner aria-hidden="true" /><span>Preparing the page…</span></div>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
