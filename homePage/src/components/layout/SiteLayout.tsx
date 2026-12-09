@@ -47,22 +47,22 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div className="hp-footer-portals-inner">
             <span className="hp-footer-portals-label">School Portals</span>
             <div className="hp-footer-portals-pills">
-              <a className="hp-portal-pill" href={portalUrls.student}>
+              <a className="hp-portal-pill" href={portalUrls.student} target="_blank" rel="noopener noreferrer">
                 <GraduationCap size={16} aria-hidden="true" />
                 <span>Student results</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-              <a className="hp-portal-pill" href={portalUrls.teacher}>
+              <a className="hp-portal-pill" href={portalUrls.teacher} target="_blank" rel="noopener noreferrer">
                 <Users size={16} aria-hidden="true" />
                 <span>Teacher portal</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-              <a className="hp-portal-pill" href={portalUrls.secretary}>
+              <a className="hp-portal-pill" href={portalUrls.secretary} target="_blank" rel="noopener noreferrer">
                 <UserCheck size={16} aria-hidden="true" />
                 <span>Secretary portal</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
-              <a className="hp-portal-pill" href={portalUrls.admin}>
+              <a className="hp-portal-pill" href={portalUrls.admin} target="_blank" rel="noopener noreferrer">
                 <ShieldCheck size={16} aria-hidden="true" />
                 <span>Admin portal</span>
                 <ArrowUpRight size={14} aria-hidden="true" />

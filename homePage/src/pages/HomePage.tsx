@@ -1,11 +1,12 @@
-import { ArrowLeft, ArrowRight, Play } from 'lucide-react'
+import { ArrowRight, Play } from 'lucide-react'
+// import { ArrowLeft } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   GreenArcDoodle,
   HeroZigzagDivider,
-  OverlappingRingsDoodle,
+  // OverlappingRingsDoodle,
   PinkRingDoodle,
   SparkleStarDoodle,
   StarburstSealDoodle,
@@ -19,6 +20,7 @@ const HERO_IMAGE =
 
 const offerSlides = localContent.gallery.slice(0, 4)
 
+/*
 const testimonials = [
   {
     quote: '“The classroom lessons are so engaging. My seven-year-old looks forward to school every morning and loves sharing what she learned.”',
@@ -45,6 +47,7 @@ const testimonials = [
     avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
   },
 ]
+*/
 
 const avatarStack = [
   'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=120&q=80',
@@ -61,13 +64,13 @@ const CLOUD_ACCENT_ARC =
 export default function HomePage() {
   const reducedMotion = useReducedMotion()
   const [offerIndex, setOfferIndex] = useState(0)
-  const [testiIndex, setTestiIndex] = useState(0)
+  // const [testiIndex, setTestiIndex] = useState(0)
 
   const activeOffer = offerSlides[offerIndex]
-  const totalTesti = testimonials.length
-  const prevTesti = testimonials[(testiIndex - 1 + totalTesti) % totalTesti]
-  const currentTesti = testimonials[testiIndex]
-  const nextTesti = testimonials[(testiIndex + 1) % totalTesti]
+  // const totalTesti = testimonials.length
+  // const prevTesti = testimonials[(testiIndex - 1 + totalTesti) % totalTesti]
+  // const currentTesti = testimonials[testiIndex]
+  // const nextTesti = testimonials[(testiIndex + 1) % totalTesti]
 
   return (
     <>
@@ -247,7 +250,7 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {/* 4. Parent Testimonials — 1 Centered Scalloped Stamp Card + 2 Tilted Peeking Side Cards */}
+      {/* 4. Parent Testimonials — temporarily commented out
       <section className="hp-testimonials-band" aria-labelledby="testimonials-heading">
         <div className="hp-testimonials-header">
           <OverlappingRingsDoodle className="hp-testi-rings" />
@@ -261,7 +264,6 @@ export default function HomePage() {
         </div>
 
         <div className="hp-testi-stage">
-          {/* Left peeking tilted card */}
           <div className="hp-testi-peek left" aria-hidden="true">
             <div className="hp-stamp-outer">
               <div className="hp-stamp-inner">
@@ -279,7 +281,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Center featured scalloped card */}
           <div className="hp-testi-featured" aria-live="polite">
             <div className="hp-stamp-outer hp-stamp-featured">
               <motion.article
@@ -303,7 +304,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Right peeking tilted card */}
           <div className="hp-testi-peek right" aria-hidden="true">
             <div className="hp-stamp-outer">
               <div className="hp-stamp-inner">
@@ -341,6 +341,7 @@ export default function HomePage() {
           </button>
         </div>
       </section>
+      */}
 
       {/* 5. Bottom Deep Purple Scalloped CTA Banner */}
       <section className="hp-section-wrap" aria-labelledby="cta-heading">
