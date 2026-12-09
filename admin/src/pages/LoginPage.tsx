@@ -43,7 +43,7 @@ export function LoginPage({ configurationError = '', successMessage = '', unavai
     if (!emailInput.current?.reportValidity() || !email.trim()) { emailInput.current?.focus(); return }
     lock.current = true; setBusy('recover'); setNotice(null)
     try {
-      const { error } = await client().auth.resetPasswordForEmail(email.trim(), { redirectTo: window.location.origin + '/reset-password' })
+      const { error } = await client().auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}${import.meta.env.BASE_URL}reset-password` })
       if (error) throw error
       setNotice({ text: 'If this email has an account, a recovery link will be sent. Check your inbox and spam folder.', success: true })
     } catch (e) { setNotice({ text: authMessage(e) }) }

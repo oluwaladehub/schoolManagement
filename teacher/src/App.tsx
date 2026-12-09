@@ -19,10 +19,27 @@ export default function App() {
   return <TeacherWorkspace profileName={name} signOut={()=>void client().auth.signOut()}/>
 }
 
+const demoAutoLogin = import.meta.env.VITE_DEMO_AUTO_LOGIN === 'true'
+const demoTeacherPhone = import.meta.env.VITE_DEMO_TEACHER_PHONE?.trim() || ''
+const demoTeacherPassword = import.meta.env.VITE_DEMO_TEACHER_PASSWORD || ''
+
 function Login({error,signedIn}:{error:string;signedIn:()=>Promise<void>}){
   const [phone,setPhone]=useState(''),[password,setPassword]=useState(''),[notice,setNotice]=useState(''),[busy,setBusy]=useState(false)
-  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setNotice('');try{const result=await client().auth.signInWithPassword({email:teacherLoginEmail(phone),password});if(result.error)throw result.error;await signedIn()}catch(e){setNotice(message(e))}finally{setBusy(false)}}
-  return <main className="auth-page"><section className="auth-brand"><div className="brand-mark">W</div><div className="auth-copy"><span>Teacher portal</span><h1>Teach. Record.<br/><em>Guide.</em></h1><p>Your classes, learners and academic records in one focused workspace.</p></div><small>Wesley Nursery & Primary School</small></section><section className="auth-form"><form className="login-card" onSubmit={submit}><span className="login-icon"><Icon name="user" size={26}/></span><small className="eyebrow">Authorised access</small><h2>Welcome back</h2><p>Use the phone number and password assigned by the administrator.</p><label>Phone number<input type="tel" required placeholder="+234…" value={phone} onChange={e=>setPhone(e.target.value)}/></label><label>Password<input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label>{(notice||error)&&<p className="error-text">{notice||error}</p>}<button className="primary" disabled={busy}>{busy?<><Spinner aria-hidden="true" /> Signing in…</>:'Sign in securely'}</button>{!isSupabaseConfigured&&<p className="error-text">Supabase is not configured.</p>}</form></section></main>
+  async function submit(e:React.FormEvent){
+    e.preventDefault();setBusy(true);setNotice('')
+    try{
+      if(demoAutoLogin){
+        if(!demoTeacherPhone||!demoTeacherPassword){setNotice('Set VITE_DEMO_TEACHER_PHONE and VITE_DEMO_TEACHER_PASSWORD in your env file.');return}
+        const result=await client().auth.signInWithPassword({email:teacherLoginEmail(demoTeacherPhone),password:demoTeacherPassword})
+        if(result.error)throw result.error
+        await signedIn();return
+      }
+      const result=await client().auth.signInWithPassword({email:teacherLoginEmail(phone),password})
+      if(result.error)throw result.error
+      await signedIn()
+    }catch(e){setNotice(message(e))}finally{setBusy(false)}
+  }
+  return <main className="auth-page"><section className="auth-brand"><div className="brand-mark">W</div><div className="auth-copy"><span>Teacher portal</span><h1>Teach. Record.<br/><em>Guide.</em></h1><p>Your classes, learners and academic records in one focused workspace.</p></div><small>Wesley Nursery & Primary School</small></section><section className="auth-form"><form className="login-card" onSubmit={submit}><span className="login-icon"><Icon name="user" size={26}/></span><small className="eyebrow">Teacher portal</small><h2>Welcome back</h2><p>{demoAutoLogin?'Click below to enter the teacher workspace.':'Use the phone number and password assigned by the administrator.'}</p>{!demoAutoLogin&&<><label>Phone number<input type="tel" required placeholder="+234…" value={phone} onChange={e=>setPhone(e.target.value)}/></label><label>Password<input type="password" required value={password} onChange={e=>setPassword(e.target.value)}/></label></>}{(notice||error)&&<p className="error-text">{notice||error}</p>}<button className="primary" disabled={busy}>{busy?<><Spinner aria-hidden="true" /> Signing in…</>:'Sign in'}</button>{!isSupabaseConfigured&&<p className="error-text">Supabase is not configured.</p>}</form></section></main>
 }
 
 function TeacherWorkspace({profileName,signOut}:{profileName:string;signOut:()=>void}){
