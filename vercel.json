@@ -1,68 +1,15 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "homepage": {
-      "root": "homePage",
-      "framework": "vite",
-      "buildCommand": "VITE_ADMIN_APP_URL=/admin VITE_SECRETARY_APP_URL=/secretary VITE_TEACHER_APP_URL=/teacher VITE_STUDENT_APP_URL=/student npm run build"
-    },
-    "admin": {
-      "root": "admin",
-      "framework": "vite",
-      "buildCommand": "VITE_BASE_PATH=/admin/ npm run build"
-    },
-    "secretary": {
-      "root": "secetary",
-      "framework": "vite",
-      "buildCommand": "VITE_BASE_PATH=/secretary/ npm run build"
-    },
-    "teacher": {
-      "root": "teacher",
-      "framework": "vite",
-      "buildCommand": "VITE_BASE_PATH=/teacher/ npm run build"
-    },
-    "student": {
-      "root": "student",
-      "framework": "vite",
-      "buildCommand": "VITE_BASE_PATH=/student/ npm run build"
-    }
-  },
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "dist",
   "rewrites": [
-    {
-      "source": "/admin",
-      "destination": { "service": "admin" }
-    },
-    {
-      "source": "/admin/(.*)",
-      "destination": { "service": "admin" }
-    },
-    {
-      "source": "/secretary",
-      "destination": { "service": "secretary" }
-    },
-    {
-      "source": "/secretary/(.*)",
-      "destination": { "service": "secretary" }
-    },
-    {
-      "source": "/teacher",
-      "destination": { "service": "teacher" }
-    },
-    {
-      "source": "/teacher/(.*)",
-      "destination": { "service": "teacher" }
-    },
-    {
-      "source": "/student",
-      "destination": { "service": "student" }
-    },
-    {
-      "source": "/student/(.*)",
-      "destination": { "service": "student" }
-    },
-    {
-      "source": "/(.*)",
-      "destination": { "service": "homepage" }
-    }
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/admin/(.*)", "destination": "/admin/index.html" },
+    { "source": "/secretary", "destination": "/secretary/index.html" },
+    { "source": "/secretary/(.*)", "destination": "/secretary/index.html" },
+    { "source": "/teacher", "destination": "/teacher/index.html" },
+    { "source": "/teacher/(.*)", "destination": "/teacher/index.html" },
+    { "source": "/student", "destination": "/student/index.html" },
+    { "source": "/student/(.*)", "destination": "/student/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

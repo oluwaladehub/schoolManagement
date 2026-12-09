@@ -847,30 +847,83 @@
 }
 
 /* ==========================================================================
-   Section 6: Clean White 4-Column Footer
+   Section 6: Polished Playful Footer with Portal Quick-Access Strip
    ========================================================================== */
 .home-playful .hp-footer {
-  background: var(--hp-white);
+  background: #f7f4fb;
   color: var(--hp-ink);
-  border-top: 1px solid rgba(22, 16, 28, 0.08);
-  margin-top: 1.5rem;
+  border-top: 2px solid rgba(101, 18, 113, 0.08);
+  border-radius: 36px 36px 0 0;
+  margin-top: 2.5rem;
+}
+
+.home-playful .hp-footer-portals-bar {
+  border-bottom: 1px dashed rgba(101, 18, 113, 0.14);
+}
+
+.home-playful .hp-footer-portals-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1.25rem, 4vw, 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.home-playful .hp-footer-portals-label {
+  font-family: var(--hp-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hp-purple);
+}
+
+.home-playful .hp-footer-portals-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.home-playful .hp-portal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: var(--hp-white);
+  border: 1.5px solid rgba(101, 18, 113, 0.14);
+  color: var(--hp-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(22, 16, 28, 0.04);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.18s ease, background 0.18s ease;
+}
+
+.home-playful .hp-portal-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--hp-purple);
+  background: var(--hp-green);
 }
 
 .home-playful .hp-footer-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 3.5rem clamp(1.25rem, 4vw, 2rem) 2rem;
+  padding: 3rem clamp(1.25rem, 4vw, 2rem) 2.25rem;
   display: grid;
-  grid-template-columns: 1.35fr 0.9fr 1fr 1.15fr;
-  gap: 2.5rem;
+  grid-template-columns: 1.35fr 0.85fr 0.85fr 1.25fr;
+  gap: 2.25rem;
 }
 
 .home-playful .hp-footer-brand p {
-  margin: 0.8rem 0 1.25rem;
+  margin: 0.85rem 0 1.25rem;
   color: var(--hp-muted);
   font-size: 0.88rem;
-  line-height: 1.6;
-  max-width: 260px;
+  line-height: 1.65;
+  max-width: 280px;
 }
 
 .home-playful .hp-social-row {
@@ -905,42 +958,61 @@
 
 .home-playful .hp-footer-col strong {
   font-family: var(--hp-display);
-  font-size: 1rem;
-  color: var(--hp-ink);
+  font-size: 1.02rem;
+  color: var(--hp-purple);
   margin-bottom: 0.35rem;
 }
 
 .home-playful .hp-footer-col a {
   color: var(--hp-muted);
   font-size: 0.88rem;
-  font-weight: 500;
-  transition: color 0.18s ease;
+  font-weight: 600;
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
 .home-playful .hp-footer-col a:hover {
   color: var(--hp-purple);
+  transform: translateX(2px);
+}
+
+.home-playful .hp-footer-office-card {
+  padding: 1.35rem;
+  border-radius: 22px;
+  background: var(--hp-white);
+  border: 1.5px solid rgba(101, 18, 113, 0.1);
+  box-shadow: 0 8px 22px rgba(22, 16, 28, 0.04);
 }
 
 .home-playful .hp-footer-contact-item {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  color: var(--hp-muted);
-  font-size: 0.86rem;
-  font-weight: 500;
+  color: var(--hp-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .home-playful .hp-footer-bottom {
   max-width: 1120px;
   margin: 0 auto;
   padding: 1.25rem clamp(1.25rem, 4vw, 2rem) 2rem;
-  border-top: 1px solid rgba(22, 16, 28, 0.08);
+  border-top: 1px solid rgba(101, 18, 113, 0.1);
   color: var(--hp-muted);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+.home-playful .hp-footer-motto-pill {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--hp-white);
+  border: 1px solid rgba(101, 18, 113, 0.12);
+  color: var(--hp-ink);
+  font-weight: 600;
 }
 
 /* ==========================================================================

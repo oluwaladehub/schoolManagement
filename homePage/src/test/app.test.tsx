@@ -13,7 +13,7 @@ describe('public website', () => {
   it('renders the homepage and portal destination', async () => {
     const { container } = renderRoute('/')
     expect(await screen.findByRole('heading', { level: 1 }, { timeout: 10_000 })).toHaveTextContent(/welcome to wesley nur & pri/i)
-    expect(screen.getByRole('link', { name: /result portal/i })).toHaveAttribute('href', 'http://localhost:5177')
+    expect(screen.getByRole('link', { name: /student results/i })).toHaveAttribute('href', 'http://localhost:5177')
     expect((await axe(container)).violations).toHaveLength(0)
   }, 15_000)
 

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { ArrowUpRight, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
+import { ArrowUpRight, GraduationCap, Mail, MapPin, Menu, Phone, ShieldCheck, UserCheck, Users, X } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
 import { WesleyBubblyLogo } from '@/components/home/HomeDoodles'
 import { localContent, portalUrls } from '@/content/local-content'
@@ -36,9 +36,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 </NavLink>
               ))}
             </div>
-            <a className="hp-nav-cta" href={portalUrls.student}>
-              Result portal <ArrowUpRight size={15} />
-            </a>
           </nav>
         </div>
       </header>
@@ -46,6 +43,34 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <main id="main-content">{children}</main>
 
       <footer className="hp-footer">
+        <div className="hp-footer-portals-bar">
+          <div className="hp-footer-portals-inner">
+            <span className="hp-footer-portals-label">School Portals</span>
+            <div className="hp-footer-portals-pills">
+              <a className="hp-portal-pill" href={portalUrls.student}>
+                <GraduationCap size={16} aria-hidden="true" />
+                <span>Student results</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a className="hp-portal-pill" href={portalUrls.teacher}>
+                <Users size={16} aria-hidden="true" />
+                <span>Teacher portal</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a className="hp-portal-pill" href={portalUrls.secretary}>
+                <UserCheck size={16} aria-hidden="true" />
+                <span>Secretary portal</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a className="hp-portal-pill" href={portalUrls.admin}>
+                <ShieldCheck size={16} aria-hidden="true" />
+                <span>Admin portal</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div className="hp-footer-inner">
           <div className="hp-footer-brand">
             <Link className="hp-brand" to="/" aria-label={school.fullName}>
@@ -70,23 +95,20 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Link to="/">Home</Link>
             <Link to="/about">About us</Link>
             <Link to="/academics">Academics</Link>
-            <Link to="/admission">Admissions</Link>
             <Link to="/gallery">Gallery</Link>
             <Link to="/mission-vision">Mission &amp; vision</Link>
           </div>
 
           <div className="hp-footer-col">
-            <strong>School Resources</strong>
+            <strong>Admissions</strong>
+            <Link to="/admission">How to apply</Link>
             <Link to="/admission/fees">School fees</Link>
             <Link to="/admission/calendar">School calendar</Link>
-            <a href={portalUrls.student}>Student results</a>
-            <a href={portalUrls.teacher}>Teacher portal</a>
-            <a href={portalUrls.secretary}>Secretary portal</a>
-            <a href={portalUrls.admin}>Admin portal</a>
+            <Link to="/contact">Contact office</Link>
           </div>
 
-          <div className="hp-footer-col">
-            <strong>Contact</strong>
+          <div className="hp-footer-col hp-footer-office-card">
+            <strong>School Office</strong>
             <a className="hp-footer-contact-item" href={`tel:${contact.phone.replace(/\s/g, '')}`}>
               <span className="hp-icon-pill" aria-hidden="true"><Phone size={14} /></span>
               <span>{contact.phone}</span>
@@ -104,7 +126,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
         <div className="hp-footer-bottom">
           <span>© {new Date().getFullYear()} {school.fullName}.</span>
-          <span>{contact.officeHours}</span>
+          <span className="hp-footer-motto-pill">{contact.officeHours}</span>
         </div>
       </footer>
     </div>
